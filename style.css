@@ -1,0 +1,168 @@
+:root {
+  color-scheme: light dark;
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --text: #17202b;
+  --muted: #586475;
+  --accent: #2740d6;
+  --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141a22;
+    --surface: #212a36;
+    --text: #e9edf3;
+    --muted: #9ca8b9;
+    --accent: #9aacff;
+    --on-accent: #101633;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  padding: 24px clamp(12px, 3vw, 40px);
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.5 "Bricolage Grotesque",
+    system-ui,
+    sans-serif;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1;
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+}
+a {
+  color: var(--accent);
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--muted);
+  background: var(--surface);
+  color: var(--text);
+}
+input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+details {
+  margin-top: 12px;
+  color: var(--muted);
+}
+details form {
+  margin-top: 8px;
+}
+#status {
+  min-height: 1.5em;
+  color: var(--muted);
+}
+#status.error {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Justified rows: each tile grows in proportion to its aspect ratio */
+#grid {
+  --row: 240px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#grid::after {
+  content: "";
+  flex-grow: 999999;
+}
+.tile {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  aspect-ratio: var(--ratio);
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 600px) {
+  #grid {
+    --row: 130px;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0;
+}
+footer {
+  color: var(--muted);
+  text-align: center;
+}
+
+dialog {
+  width: min(96vw, 1100px);
+  max-height: 96vh;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+dialog::backdrop {
+  background: rgb(5 8 14 / 0.9);
+}
+#close {
+  display: block;
+  margin: 0 0 8px auto;
+  padding: 4px 12px;
+}
+#bigImage {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  object-fit: contain;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar p {
+  flex: 1;
+  margin: 8px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}

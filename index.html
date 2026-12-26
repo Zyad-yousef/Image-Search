@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Search</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Image Search</h1>
+      <form id="searchForm" role="search">
+        <input
+          id="query"
+          type="search"
+          placeholder="Search photos, e.g. desert at dusk"
+          aria-label="Search photos"
+          autocomplete="off"
+        />
+        <select id="orientation" aria-label="Orientation">
+          <option value="">Any shape</option>
+          <option value="landscape">Landscape</option>
+          <option value="portrait">Portrait</option>
+          <option value="square">Square</option>
+        </select>
+        <button>Search</button>
+      </form>
+      <details id="keyPanel">
+        <summary>API key</summary>
+        <form id="keyForm">
+          <input
+            id="apiKey"
+            type="password"
+            placeholder="Paste your Pexels API key"
+            aria-label="Pexels API key"
+            required
+          />
+          <button>Save key</button>
+        </form>
+        <p>
+          Get a free key at
+          <a href="https://www.pexels.com/api/" target="_blank" rel="noopener"
+            >pexels.com/api</a
+          >. It is stored only in this browser.
+        </p>
+      </details>
+    </header>
+
+    <main>
+      <p id="status" role="status"></p>
+      <div id="grid"></div>
+      <div class="actions">
+        <button id="retry" hidden>Try again</button>
+        <button id="more" hidden>Load more</button>
+      </div>
+    </main>
+
+    <footer>
+      Photos provided by
+      <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>
+    </footer>
+
+    <dialog id="lightbox" aria-label="Photo viewer">
+      <button id="close" aria-label="Close">✕</button>
+      <img id="bigImage" alt="" />
+      <div class="bar">
+        <button id="prev" aria-label="Previous photo">‹</button>
+        <p>
+          <span id="caption"></span>
+          <a id="author" target="_blank" rel="noopener"></a>
+          <a id="source" target="_blank" rel="noopener">View on Pexels</a>
+        </p>
+        <button id="next" aria-label="Next photo">›</button>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
